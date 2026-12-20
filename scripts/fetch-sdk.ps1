@@ -39,6 +39,9 @@ if ($catalog.packageHashAlgorithm -eq 'SHA512' -and $catalog.packageHash) {
 }
 $archive = Join-Path $directory "microsoft.web.webview2.$version.zip"
 Copy-Item -LiteralPath $package -Destination $archive -Force
-Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+if (Test-Path -LiteralPath $destination) { Remove-Item -LiteralPath $destination -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory($archive, $destination)
 @{ version = $version; source = $url; verification = $verification; catalog = $catalogReference; hash = $catalog.packageHash } | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding utf8
 Write-Output "Verified Microsoft.Web.WebView2 ${version}: $verification."
