@@ -19,7 +19,7 @@ For a Git-only UPM install, build the native plugin from source below: the sourc
 
 ## Build and test from source
 
-Install [vx](https://github.com/loonghao/vx) and Visual Studio 2022 with Desktop development with C++. From this repository:
+Install [vx](https://github.com/vx-org/vx) and Visual Studio 2022 with Desktop development with C++. From this repository:
 
 ```powershell
 vx just build          # Fetch publisher-verified WebView2 SDK and compile Windows x64 DLL
