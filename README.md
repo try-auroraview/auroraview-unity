@@ -64,7 +64,7 @@ The process must be this Windows user's Unity Editor. The named pipe grants acce
 
 Unity owns its event loop. `EditorApplication.update` dispatches bounded JSON calls to `SceneContracts`. A dedicated native STA owns the WebView2 environment, controller, child HWND, native message pump and JavaScript execution. C# only passes values through the C ABI; COM interfaces never cross threads. Unity's native root HWND is selected from windows belonging to the current Editor PID and containing the panel rectangle.
 
-The JavaScript bridge is an unchanged, attributed copy from AuroraView's core, preserving `call`, `api`, `on`, `off` and `trigger`. The Unity adapter does not load Python or Qt, and does not currently link the Rust core: the main repository has no stable general-purpose C ABI. See [architecture](docs/architecture.md) for the boundary and native docking limitations.
+Both pages load the pinned [AuroraView Web SDK](https://github.com/try-auroraview/auroraview-web-sdk) locally. They wait up to five seconds for the native bridge before enabling commands. The selection signal disconnects when the page closes. CMake embeds the matching injection script in the DLL. Unity retains its own C# main-thread dispatcher and WebView2 STA without loading Python or Qt. See [architecture](docs/architecture.md) for the boundary and native docking limitations.
 
 ## Acceptance
 

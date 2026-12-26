@@ -1,13 +1,17 @@
 # Third-party notices
 
-`Editor/WebAssets/vendor/event_bridge.js` is copied unchanged from
-[`try-auroraview/auroraview`](https://github.com/try-auroraview/auroraview),
-`crates/auroraview-core/src/assets/js/core/event_bridge.js`, under the MIT license
-included in this repository. Generated upstream by `@auroraview/sdk`.
+`Editor/WebAssets/vendor/` contains unmodified files from the
+[Web SDK 0.5.17 release](https://github.com/try-auroraview/auroraview-web-sdk/releases/tag/sdk-v0.5.17)
+at `87fb07969cc6d64784999fea14f524af1d58d1ff`. The injection archive provides
+`core/event_bridge.js`. The npm package provides `dist/auroraview.js` and its
+MIT `LICENSE`. Both pages load the browser client offline. CMake embeds the
+injection script in the native DLL. Rebuild the DLL after a bridge update.
 
-SHA256: `4550b027e400c6500fca5e64dd8c50348bde15848c513d2738dd6e443b4a17ff`.
-The bridge test enforces this digest; update the notice and interoperability tests
-together when importing a new upstream revision.
+| File | SHA-256 |
+| --- | --- |
+| event_bridge.js | `1e7124f446320535afe87987d05409804b35f0c842844a12a6a24c887c67b722` |
+| auroraview.js | `25cd7bbe69f85b7a7a7c24aa7e94af5a063508fbe0f4d56e33677e5166fc7fcd` |
+| LICENSE | `471e51d3c7259a8f2d91fd4d5d6c5990d391d0dc848993095fb7095cd3dcab06` |
 
 Microsoft.Web.WebView2 1.0.3537.50 is downloaded from Microsoft's official NuGet
 package feed at build time. Its publisher catalog SHA512 is verified before use;

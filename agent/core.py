@@ -3,13 +3,29 @@
 import argparse
 import contextlib
 import functools
+from importlib.metadata import PackageNotFoundError, metadata
 import json
 import re
 import subprocess
 import uuid
 from pathlib import Path
 
-from auroraview_dcc_mcp import ContractError, Tool, ToolSet
+try:
+    _shared_package = metadata("auroraview-mcp")
+except PackageNotFoundError:
+    import auroraview_dcc_mcp as contracts
+else:
+    # The older package on PyPI is a separate server with a different API.
+    if "Repository, https://github.com/try-auroraview/auroraview-mcp" not in (
+        _shared_package.get_all("Project-URL") or []
+    ):
+        raise ImportError("Expected the shared tool contracts from try-auroraview/auroraview-mcp")
+    import auroraview_mcp as contracts
+
+CONTRACT_PACKAGE = contracts.__name__.replace("_", "-")
+ContractError = contracts.ContractError
+Tool = contracts.Tool
+ToolSet = contracts.ToolSet
 
 
 class PipeTransport:
