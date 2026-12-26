@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import ProxyHandler, Request, build_opener
 
+from core import CONTRACT_PACKAGE
 from core_server import CoreService
 
 
@@ -108,7 +109,7 @@ def accept(pid, state_dir, output, node):
         versions = {
             name: importlib.metadata.version(name)
             for name in (
-                "auroraview-dcc-mcp",
+                CONTRACT_PACKAGE,
                 "dcc-mcp-core",
                 "dcc-mcp-server",
                 "jsonschema",

@@ -6,7 +6,15 @@ The optional external Python integration registers the same three `SceneContract
 
 ## Fixed public dependencies
 
-`agent/requirements-core.txt` locks every dependency and SHA256. The consumer uses [dcc-mcp-core 0.20.41](https://pypi.org/project/dcc-mcp-core/0.20.41/) and the public [auroraview-dcc-mcp 0.1.0 preview wheel](https://github.com/try-auroraview/auroraview/releases/tag/auroraview-dcc-mcp-v0.1.0-preview.1). The shared wheel's SHA256 is `450b74fd7c11c9247f076b456197a4c5b299c9edb34f851fda5ccc5cf1bf3558`. There is no dependency on an unpublished local Core patch.
+The public preview lock below remains the default. To exercise the consolidated
+tool contracts, build a wheel with `vx uv build --wheel` in a clean
+[auroraview-mcp checkout](https://github.com/try-auroraview/auroraview-mcp/tree/1a409fae4c3033d9e099a519fad580528d684505).
+Record its SHA-256 and run `vx just test-core-source PATH_TO_WHEEL` here.
+This separate environment tests Core 0.22.7 with the same owner, cleanup and
+loopback contracts. The older server published under that name on PyPI does
+not expose these contracts. Do not install both providers in one environment.
+
+`agent/requirements-core.txt` locks every dependency and SHA256. The consumer uses [dcc-mcp-core 0.20.41](https://pypi.org/project/dcc-mcp-core/0.20.41/) and the public [auroraview-dcc-mcp 0.1.0 preview wheel](https://github.com/try-auroraview/auroraview/releases/tag/auroraview-dcc-mcp-v0.1.0-preview.2). The shared wheel's SHA256 is `3965ce8cb67889b12dbf28efaf0fd2d93a26032e047d2b1fb7d5ba401eb72cd7`. There is no dependency on an unpublished local Core patch.
 
 Use Windows x64, Python 3.11 and Node 22. `vx just core-env` creates an external Python environment and installs the hash-verified lock. This setup can download the fixed public packages. Subsequent unit tests perform no network calls. An existing isolated interpreter can be selected with `AURORAVIEW_CORE_PYTHON`; its dependencies must already match the lock.
 
@@ -78,7 +86,7 @@ The three new keywords default to `None` and are omitted unless explicitly suppl
 
 An owner evaluating a Core version that supports `UiControlRuntimeOptions` can supply that typed object through `CoreService(..., ui_control=options, skill_root=canonical_skill_root)`. The owner selects and verifies the runtime executable, hash, exact version and bounded action scope before starting a new service. `skill_root` must be an existing canonical Core skill directory; Core receives it through its public built-in skill discovery argument. On the service's registered execution lane, call `server.skill_discovery.register_builtin_actions(include_bundled=False)` and `server.load_skill("ui-control")` before discovering its tools. Disable default and accumulated skill paths when isolating an evaluation.
 
-Both keywords default to `None`. The normal path retains its private skill directory and omits the `ui_control` keyword when constructing the published Core 0.20.41 options. The current dependency lock is unchanged. The optional pixels runtime contracts require the separately reviewed [Core runtime options](https://github.com/dcc-mcp/dcc-mcp-core/pull/2721) and [foreground preparation](https://github.com/dcc-mcp/dcc-mcp-core/pull/2724); forwarding options does not establish runtime or Editor acceptance.
+Both keywords default to `None`. The normal path retains its private skill directory and omits the `ui_control` keyword when constructing the published Core 0.20.41 options. The optional pixels runtime contracts require the separately reviewed [Core runtime options](https://github.com/dcc-mcp/dcc-mcp-core/pull/2721) and [foreground preparation](https://github.com/dcc-mcp/dcc-mcp-core/pull/2724); forwarding options does not establish runtime or Editor acceptance.
 
 Runtime selection, grants and skill sources are trusted bootstrap configuration. They are not parameters of scene tools or public UI calls. Keep recording disabled unless an owner explicitly configures its separate grant. Application UI continues through canonical `ui-control`, with a fresh exact PID/HWND binding and cleanup through `stop_computer_use`.
 

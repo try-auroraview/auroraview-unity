@@ -1,5 +1,7 @@
 # AuroraView for Unity
 
+两个示例面板均离线加载同一版 AuroraView Web SDK，最多等待原生桥接 5 秒。关闭页面会解除场景选择订阅。更新注入脚本后请重新构建原生 DLL，来源与摘要见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
 在 Unity Editor 内运行现代 Web 工具，并把同一组明确注册的场景功能提供给人和 MCP 客户端。
 
 Scene Tools 示例可以创建真实立方体、读取场景与选择、选择已有对象。所有场景操作都由 Unity 主线程执行，创建支持 Undo。Microsoft WebView2 是 EditorWindow 内的原生子 HWND；不会用外部浏览器窗口冒充嵌入。

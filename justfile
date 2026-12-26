@@ -39,6 +39,10 @@ test-core-service: core-env
 test-core-http: core-env
     $env:DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS = '1'; $env:DCC_MCP_CHECKPOINT_IN_MEMORY = '1'; vx uv run --no-project --no-sync -- "{{core_python}}" -m unittest discover -s tests -p test_core_http.py -v
 
+# Explicit source wheel. Never resolve the unrelated historical server by name.
+test-core-source wheel:
+    $env:DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS = '1'; $env:DCC_MCP_CHECKPOINT_IN_MEMORY = '1'; $env:DCC_BUDDY_DISABLE = '1'; vx uv run --no-project --python 3.11 --with-requirements agent/requirements-source.in --with "{{wheel}}" -m unittest discover -s tests -p 'test_core*.py' -v
+
 serve-core pid state_dir node='node': core-env
     vx uv run --no-project --no-sync -- "{{core_python}}" agent/core_server.py --pid {{pid}} --state-dir "{{state_dir}}" --node "{{node}}"
 
@@ -50,6 +54,10 @@ test-native: build
 
 test-unity:
     powershell.exe -NoProfile -File scripts/unity.ps1 -Mode test
+
+# Real local Unity packages, disposable batch project, read-only scene commands.
+test-buddy package:
+    vx uv run --no-project --python 3.11 "tests~/check_buddy.py" "{{package}}"
 
 compile-unity:
     powershell.exe -NoProfile -File scripts/unity.ps1 -Mode compile

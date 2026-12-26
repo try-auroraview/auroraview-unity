@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
+  let client;
   const buttons = ['project', 'console', 'dirty', 'create'].map(byId);
   function show(method, result) {
     byId('result').textContent = JSON.stringify(result, null, 2);
@@ -15,10 +16,10 @@
     buttons.forEach(button => { button.disabled = true; });
     byId('status').textContent = 'Reading the Editor…';
     try {
-      let result = await window.auroraview.call(method, params);
+      let result = await client.call(method, params);
       if (method === 'scene.create_game_object') {
         created = result;
-        result = await window.auroraview.call('scene.inspect_game_object', { instance_id: result.instance_id });
+        result = await client.call('scene.inspect_game_object', { instance_id: result.instance_id });
       }
       show(method, result);
       return result;
@@ -29,8 +30,17 @@
       byId('result').textContent = created ? JSON.stringify(created, null, 2) : '';
     } finally { buttons.forEach(button => { button.disabled = false; }); }
   }
-  function ready() {
-    if (!window.auroraview?._ready) { byId('status').textContent = 'Open this page from the Unity DCC-MCP Scene Tools menu.'; return; }
+  async function ready() {
+    if (!window.auroraview || !window.AuroraViewSDK) { byId('status').textContent = 'Open this page from the Unity DCC Buddy Scene Tools menu.'; return; }
+    const lifetime = new AbortController();
+    window.addEventListener('pagehide', () => lifetime.abort(), { once: true });
+    try {
+      client = await window.AuroraViewSDK.createAuroraView().whenReady({ timeoutMs: 5000, signal: lifetime.signal });
+    } catch (error) {
+      if (!lifetime.signal.aborted) byId('status').textContent = error.message;
+      return;
+    }
+    if (lifetime.signal.aborted) return;
     byId('project').addEventListener('click', () => invoke('project.inspect'));
     byId('console').addEventListener('click', () => invoke('editor.read_console', { limit: 20 }));
     byId('dirty').addEventListener('click', () => invoke('editor.inspect_dirty_assets'));

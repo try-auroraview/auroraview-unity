@@ -10,8 +10,8 @@
   "repository": { "type": "git", "url": "https://github.com/try-auroraview/auroraview-unity.git" },
   "keywords": ["editor", "webview2", "auroraview", "mcp"],
   "samples": [{
-    "displayName": "Official DCC-MCP Scene Tools",
-    "description": "Optional panel using the installed official DCC-MCP Unity command dispatcher.",
+    "displayName": "Official DCC Buddy Scene Tools",
+    "description": "Optional panel using the installed official DCC Buddy Unity command dispatcher.",
     "path": "Samples~/DccMcpSceneTools"
   }]
 }
