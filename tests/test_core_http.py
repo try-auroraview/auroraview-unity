@@ -9,9 +9,11 @@ from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent"))
-from auroraview_dcc_mcp import CleanupError
+from core import CONTRACT_PACKAGE, contracts
 from core_server import CoreService
 from test_core import Host
+
+CleanupError = contracts.CleanupError
 
 
 class CoreHttpTests(unittest.TestCase):
@@ -51,9 +53,12 @@ class CoreHttpTests(unittest.TestCase):
     def test_published_core_owned_exit_and_borrowed_cleanup(self):
         from dcc_mcp_core import __version__
 
-        requirements = (
-            Path(__file__).resolve().parents[1] / "agent" / "requirements-core.in"
+        manifest = (
+            "requirements-core.in"
+            if CONTRACT_PACKAGE == "auroraview-dcc-mcp"
+            else "requirements-source.in"
         )
+        requirements = Path(__file__).resolve().parents[1] / "agent" / manifest
         expected = next(
             line.partition("==")[2].strip()
             for line in requirements.read_text(encoding="utf-8-sig").splitlines()

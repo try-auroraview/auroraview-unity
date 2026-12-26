@@ -207,7 +207,9 @@ if ($Mode -in @('agent','core')) {
     }
     if ($LASTEXITCODE -ne 0) { throw 'MCP live host acceptance failed.' }
 }
-if (-not $process.WaitForExit(240000)) { throw "Unity exceeded four minutes. Inspect PID $($process.Id) and $log; process is retained for diagnosis." }
+# A first EditMode import also builds the package cache and compiles test assemblies.
+$timeoutMinutes = if ($Mode -eq 'test') { 15 } else { 4 }
+if (-not $process.WaitForExit($timeoutMinutes * 60000)) { throw "Unity exceeded $timeoutMinutes minutes. Inspect PID $($process.Id) and $log. The process is retained for diagnosis." }
 if ($process.ExitCode -ne 0) { throw "Unity exited with code $($process.ExitCode). See $log." }
 if ($Mode -eq 'test') {
     [xml]$result = Get-Content -LiteralPath (Join-Path $output 'editmode.xml') -Raw

@@ -9,9 +9,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent"))
-from auroraview_dcc_mcp import ClosedError, ContractError
-from core import PipeTransport, SceneTools
+from core import ContractError, PipeTransport, SceneTools, contracts
 import core
+
+ClosedError = contracts.ClosedError
 
 
 class Host:
