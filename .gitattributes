@@ -3,5 +3,7 @@
 
 # This file is verified against the upstream source digest. Preserve its bytes.
 Editor/WebAssets/vendor/event_bridge.js -text
+Editor/WebAssets/vendor/auroraview.js -text
+Editor/WebAssets/vendor/LICENSE -text whitespace=-blank-at-eof
 *.dll -text
 *.zip -text

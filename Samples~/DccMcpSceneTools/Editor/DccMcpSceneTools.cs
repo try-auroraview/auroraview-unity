@@ -9,11 +9,11 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 public static class DccMcpSceneTools
 {
-    [MenuItem("Window/AuroraView/DCC-MCP Scene Tools")]
+    [MenuItem("Window/AuroraView/DCC Buddy Scene Tools")]
     public static void Open()
     {
         var package = PackageInfo.FindForAssembly(typeof(AuroraViewWindow).Assembly);
-        AuroraViewWindow.Open("DCC-MCP Scene Tools",
+        AuroraViewWindow.Open("DCC Buddy Scene Tools",
             Path.Combine(package.resolvedPath, "Editor/WebAssets/dcc-mcp.html"), Dispatch);
     }
 

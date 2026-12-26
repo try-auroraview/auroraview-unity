@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../Editor/WebAssets/dcc-mcp.js', import.meta.url), 'utf8');
+const sdk = readFileSync(new URL('../Editor/WebAssets/vendor/auroraview.js', import.meta.url), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
 async function panel(reply, ready = true) {
   const elements = new Map();
@@ -14,10 +15,14 @@ async function panel(reply, ready = true) {
       set innerHTML(value) { throw new Error(`Unexpected HTML rendering: ${value}`); } });
     return elements.get(id);
   };
-  vm.runInNewContext(source, {
+  const context = vm.createContext({
     document: { readyState: 'complete', getElementById: get },
-    window: { auroraview: { _ready: ready, async call(method, params) { calls.push({ method, params }); return reply(method, params); } } },
+    addEventListener() {}, removeEventListener() {}, AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
+    auroraview: ready ? { _ready: true, trigger() {}, async call(method, params) { calls.push({ method, params }); return reply(method, params); } } : undefined,
   });
+  context.window = context;
+  vm.runInContext(sdk, context);
+  vm.runInContext(source, context);
   await settle();
   return { get, calls, async click(id) { get(id).listeners.click(); await settle(); } };
 }

@@ -1,8 +1,15 @@
-# Official DCC-MCP Unity panel
+# Official DCC Buddy Unity panel
 
-Import the **Official DCC-MCP Scene Tools** sample from Package Manager after installing a matching official `dcc-mcp-unity` candidate that exposes `DccMcpCommands.Execute` and `editor.inspect_dirty_assets`. The published 0.14.0 package does not include these additions yet. Importing the sample against that older package will fail to compile; the base AuroraView package has no DCC-MCP dependency.
+Import the **Official DCC Buddy Scene Tools** sample from Package Manager after installing a matching official `dcc-mcp-unity` package that exposes `DccMcpCommands.Execute` and `editor.inspect_dirty_assets`. The base AuroraView package has no adapter dependency.
 
-Open **Window > AuroraView > DCC-MCP Scene Tools**. The sample uses the existing AuroraView call/result bridge and invokes the official fixed command dispatcher on the Editor main thread. It opens no server or new transport. Project inspection, Console reading, object creation and object readback retain the official command validation and Undo behavior. Console entries only cover the period after the official plugin loads.
+For the batch check, set `UNITY_EDITOR` to a licensed Editor and run
+`vx just test-buddy PATH_TO_UPM` with the adapter's `src/dcc_mcp_unity/unity_package`
+directory. The check imports both local packages in a fresh project, verifies
+its path and Editor version, inspects dirty asset counts and refuses an
+undeclared method. It leaves the log and JSON receipt in `build~/evidence`.
+This does not exercise a rendered WebView or interactive docking.
+
+Open **Window > AuroraView > DCC Buddy Scene Tools**. The sample uses the existing AuroraView call/result bridge and invokes the official fixed command dispatcher on the Editor main thread. It opens no server or new transport. Project inspection, Console reading, object creation and object readback retain the official command validation and Undo behavior. Console entries only cover the period after the official plugin loads.
 
 Dirty asset inspection is read-only. `complete` concerns enumeration; `identity_complete` concerns identities. Neither proves ownership, saveability or permission to discard an asset. An over-budget diagnostic returns an explicit incomplete result with no partial item list. The panel displays the entire returned result and its completeness flags.
 
